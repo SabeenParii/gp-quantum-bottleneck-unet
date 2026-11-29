@@ -8,3 +8,4 @@ data/external/
 *.keras
 .DS_Store
 figures/manuscript/out/
+results/p2_stage6/stage6_csaws_per_image.csv.gz
