@@ -1,0 +1,28 @@
+Stage 6 - review experiments, written before any stage-6 run was trained.
+
+Motivation (external review). (1) The global circuit - trigonometric contrast of the main runs differed between seeds 0-2 and seeds
+3-4; the trigonometric runs of seeds 0-2 were trained in a later stage than those of the other blocks. (2) A3 and A4 used three
+seeds. (3) The design had no positive control.
+
+A. Training runs. Code, data, settings and evaluation as for the stage-4 runs (batch 16, Adam 1e-4, up to 200 epochs, early stopping
+   with patience 10 from epoch 15 on the validation loss, primary schedule 'train', Google Colab NVIDIA T4, one process per run;
+   runner p2_run_stage6.py, models in qseg2_stage6.py). Run folders: results/p2_stage6_runs_train.
+   W  - g_q, g_cl, g_tr, g_id; folds 0-4; seeds 0-2; initialization as in the main runs (60 runs).
+   A4+ - g_q_wide, p_q_wide, g_tr_wide, p_tr_wide; folds 0-4; seeds 3 and 4; as in stage 4 (40 runs).
+   A3+ - g_cl_fast30, p_q_fast10, p_cl_fast10, p_tr_fast10; folds 0-4; seeds 3 and 4; as in stage 4 (40 runs). With the stage-3
+        and stage-4 runs, every block of A3 at its selected factor then has seeds 0-4.
+   PC - g_z, p_z (zero block, no weights); folds 0-4; seeds 0-4 (50 runs).
+   Run order: W, PC, A4+, A3+. A run that stops because of an infrastructure error is restarted from epoch 0; a run whose validation
+   loss is never finite is recorded as failed and reported. All runs are reported; none is discarded or repeated for its result.
+
+B. Evaluation as in stage 4: CBIS-DDSM test folds, second cohort, DMID, CSAW-S and CDD-CESM (notebook 43).
+
+C. Analysis (crossed bootstrap over seeds and clusters, B = 10,000; verdicts and Holm families as in the manuscript).
+   W: g_q - g_tr, g_q - g_cl and g_tr - g_cl with the new seed 0-2 runs; the same contrasts with the original seed 0-2 runs; new
+      minus original Dice per model (reproducibility). Wave effect: contrasts with seeds 0-2 (new) against seeds 3-4 (original).
+   A4+ and A3+: the A4 and A3 contrasts of the manuscript with seeds 0-4. In A3 the shared rate (factor 1, main runs) is added as a
+      candidate factor, selected by the mean best validation loss at seed 0 as before.
+   PC: g_z - g_id, g_z - g_cl, g_z - g_q and the same at patch placement, with the margin of 0.02. The slot is shown to be sensitive
+      if g_z (or p_z) scores lower than the identity model with a 95% CI that excludes zero.
+   All outcomes are reported.
+written (UTC): 2026-11-28 06:58:02
