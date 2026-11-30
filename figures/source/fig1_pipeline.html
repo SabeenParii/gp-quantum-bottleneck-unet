@@ -1,0 +1,142 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>html,body{margin:0;background:#fff}#fig{width:1600px;height:820px}svg text{font-family:"Inter",sans-serif} svg text:not([fill]){fill:#1d2433}</style></head><body>
+<div id="fig">
+<svg width="1600" height="820" viewBox="0 0 1600 820" xmlns="http://www.w3.org/2000/svg">
+<defs>
+ <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#3a4357"/></marker>
+ <radialGradient id="les" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#e0e0e0"/><stop offset="1" stop-color="#8a8a8a"/></radialGradient>
+</defs>
+<g font-size="22">
+ <rect x="6" y="52" width="350" height="760" rx="18" fill="#eef4fb" stroke="#2f6fb0" stroke-dasharray="10 6" stroke-width="2.5"/>
+ <rect x="386" y="52" width="270" height="760" rx="18" fill="#fdf1e6" stroke="#c25e0a" stroke-dasharray="10 6" stroke-width="2.5"/>
+ <rect x="686" y="52" width="340" height="760" rx="18" fill="#fff8e0" stroke="#b58900" stroke-dasharray="10 6" stroke-width="2.5"/>
+ <rect x="1056" y="52" width="240" height="760" rx="18" fill="#e9f6f1" stroke="#2e9c84" stroke-dasharray="10 6" stroke-width="2.5"/>
+ <rect x="1326" y="52" width="268" height="760" rx="18" fill="#f1ebf9" stroke="#7b4bb8" stroke-dasharray="10 6" stroke-width="2.5"/>
+ <text x="181" y="36" font-size="28" font-weight="700" text-anchor="middle" fill="#21507f">1. Data</text>
+ <text x="521" y="36" font-size="28" font-weight="700" text-anchor="middle" fill="#a34c05">2. Models</text>
+ <text x="856" y="36" font-size="28" font-weight="700" text-anchor="middle" fill="#7a5c00">3. Training</text>
+ <text x="1176" y="36" font-size="28" font-weight="700" text-anchor="middle" fill="#1f7563">4. Testing</text>
+ <text x="1460" y="36" font-size="28" font-weight="700" text-anchor="middle" fill="#5b2d96">5. Analysis</text>
+</g>
+<g stroke="#3a4357" stroke-width="3.5" marker-end="url(#ar)"><line x1="358" y1="430" x2="382" y2="430"/><line x1="658" y1="430" x2="682" y2="430"/><line x1="1028" y1="430" x2="1052" y2="430"/><line x1="1298" y1="430" x2="1322" y2="430"/></g>
+
+<!-- data -->
+<g transform="translate(26,76)" font-size="21">
+ <rect width="120" height="150" rx="8" fill="#1b1b1b"/>
+ <path d="M10,142 Q15,40 86,12 Q110,8 114,30 L114,142 Z" fill="#6d6d6d"/>
+ <ellipse cx="66" cy="80" rx="15" ry="12" fill="url(#les)"/>
+ <rect x="40" y="58" width="52" height="44" fill="none" stroke="#e53935" stroke-width="3"/>
+ <line x1="128" y1="75" x2="160" y2="75" stroke="#3a4357" stroke-width="2.5" marker-end="url(#ar)"/>
+ <g transform="translate(166,0)">
+  <rect width="68" height="68" fill="#2b2b2b"/><ellipse cx="24" cy="22" rx="12" ry="10" fill="url(#les)" stroke="#e53935" stroke-width="2"/>
+  <rect x="78" width="68" height="68" fill="#2b2b2b"/><ellipse cx="118" cy="42" rx="20" ry="16" fill="url(#les)" stroke="#e53935" stroke-width="2"/>
+  <rect y="78" width="68" height="68" fill="#2b2b2b"/><ellipse cx="46" cy="104" rx="10" ry="9" fill="url(#les)" stroke="#e53935" stroke-width="2"/>
+  <rect x="78" y="78" width="68" height="68" fill="#2b2b2b"/><ellipse cx="106" cy="122" rx="15" ry="12" fill="url(#les)" stroke="#e53935" stroke-width="2"/>
+ </g>
+ <text x="60" y="186" text-anchor="middle">image</text>
+ <text x="239" y="186" text-anchor="middle">random crops</text>
+ <text x="0" y="246" font-size="24" font-weight="700" fill="#21507f">400 regions</text>
+ <text x="0" y="276">208 patients</text>
+ <text x="0" y="306">256 × 256 pixels</text>
+ <text x="0" y="356" font-size="22" font-weight="700">5 folds by patient</text>
+ <g transform="translate(0,372)">
+  <rect width="58" height="34" fill="#e57373"/><rect x="62" width="58" height="34" fill="#ffb74d"/>
+  <rect x="124" width="58" height="34" fill="#81c784"/><rect x="186" width="58" height="34" fill="#81c784"/><rect x="248" width="58" height="34" fill="#81c784"/>
+  <text x="29" y="24" font-size="17" text-anchor="middle" fill="#fff" font-weight="700">test</text>
+  <text x="91" y="24" font-size="17" text-anchor="middle" font-weight="700">val</text>
+  <text x="215" y="24" font-size="17" text-anchor="middle" font-weight="700">train</text>
+ </g>
+ <text x="0" y="472" font-size="22" font-weight="700">No network baselines</text>
+ <text x="0" y="504">mean mask: Dice 0.23</text>
+ <text x="0" y="534">centered disc: Dice 0.44</text>
+ <text x="0" y="586" font-size="22" font-weight="700">Augmentation</text>
+ <text x="0" y="618">flips, rotation,</text>
+ <text x="0" y="648">brightness, contrast</text>
+</g>
+
+<!-- models -->
+<g transform="translate(404,76)" font-size="21">
+ <text x="0" y="22" font-size="24" font-weight="700" fill="#a34c05">8 hybrid U-Nets</text>
+ <text x="58" y="66" text-anchor="middle" font-weight="700">G</text><text x="176" y="66" text-anchor="middle" font-weight="700">P</text>
+ <g transform="translate(0,82)">
+  <rect width="114" height="44" rx="8" fill="#f3ecfb" stroke="#7b4bb8" stroke-width="2"/><text x="57" y="29" text-anchor="middle">circuit Q</text>
+  <rect x="120" width="114" height="44" rx="8" fill="#f3ecfb" stroke="#7b4bb8" stroke-width="2"/><text x="177" y="29" text-anchor="middle">circuit Q</text>
+  <rect y="54" width="114" height="44" rx="8" fill="#e9f3fb" stroke="#2f6fb0" stroke-width="2"/><text x="57" y="83" text-anchor="middle">dense D</text>
+  <rect x="120" y="54" width="114" height="44" rx="8" fill="#e9f3fb" stroke="#2f6fb0" stroke-width="2"/><text x="177" y="83" text-anchor="middle">dense D</text>
+  <rect y="108" width="114" height="44" rx="8" fill="#e8f6f2" stroke="#2e9c84" stroke-width="2"/><text x="57" y="137" text-anchor="middle">trig. Tr</text>
+  <rect x="120" y="108" width="114" height="44" rx="8" fill="#e8f6f2" stroke="#2e9c84" stroke-width="2"/><text x="177" y="137" text-anchor="middle">trig. Tr</text>
+  <rect y="162" width="114" height="44" rx="8" fill="#f1f2f4" stroke="#7a8396" stroke-width="2"/><text x="57" y="191" text-anchor="middle">identity</text>
+  <rect x="120" y="162" width="114" height="44" rx="8" fill="#f1f2f4" stroke="#7a8396" stroke-width="2"/><text x="177" y="191" text-anchor="middle">identity</text>
+ </g>
+ <text x="0" y="330">G global, P patch</text>
+ <text x="0" y="360">20 block weights</text>
+ <text x="0" y="420" font-size="24" font-weight="700" fill="#a34c05">2 references</text>
+ <rect y="436" width="234" height="44" rx="8" fill="#fff" stroke="#c25e0a" stroke-width="2"/><text x="117" y="465" text-anchor="middle">full: no slot</text>
+ <rect y="490" width="234" height="44" rx="8" fill="#fff" stroke="#c25e0a" stroke-width="2"/><text x="117" y="519" text-anchor="middle">unet: wider, 31M</text>
+ <text x="0" y="590">hybrids: 7.9 million</text>
+ <text x="0" y="620">weights each</text>
+</g>
+
+<!-- training -->
+<g transform="translate(704,76)" font-size="21">
+ <rect width="304" height="232" rx="12" fill="#fff" stroke="#c25e0a" stroke-width="2.5"/>
+ <text x="16" y="34" font-size="24" font-weight="700" fill="#a34c05">Main runs: 450</text>
+ <text x="16" y="70">shared learning rate</text>
+ <text x="16" y="100">2 LR schedules</text>
+ <text x="16" y="130">5 folds × 5 seeds</text>
+ <g fill="#c25e0a"><circle cx="28" cy="160" r="9"/><circle cx="54" cy="160" r="9"/><circle cx="80" cy="160" r="9"/><circle cx="106" cy="160" r="9"/><circle cx="132" cy="160" r="9"/></g>
+ <text x="16" y="208" fill="#7a3a03">weights barely move</text>
+ <line x1="152" y1="236" x2="152" y2="270" stroke="#3a4357" stroke-width="2.5" marker-end="url(#ar)"/>
+ <rect y="276" width="304" height="300" rx="12" fill="#fff" stroke="#b58900" stroke-width="2.5"/>
+ <text x="16" y="310" font-size="24" font-weight="700" fill="#7a5c00">Further runs: 600</text>
+ <g transform="translate(16,332)">
+  <rect width="46" height="34" rx="6" fill="#ffe08a"/><text x="23" y="24" text-anchor="middle" font-weight="700">A1</text><text x="58" y="24">100× faster</text>
+  <rect y="46" width="46" height="34" rx="6" fill="#ffe08a"/><text x="23" y="70" text-anchor="middle" font-weight="700">A2</text><text x="58" y="70">shared start</text>
+  <rect y="92" width="46" height="34" rx="6" fill="#ffe08a"/><text x="23" y="116" text-anchor="middle" font-weight="700">A3</text><text x="58" y="116">own rate</text>
+  <rect y="138" width="46" height="34" rx="6" fill="#ffe08a"/><text x="23" y="162" text-anchor="middle" font-weight="700">A4</text><text x="58" y="162">angle range 2×</text>
+ </g>
+ <text x="16" y="550" fill="#7a5c00">+ W retrain 60, Z no code 50</text>
+ <text x="0" y="630">Adam, LR 10⁻⁴</text>
+ <text x="0" y="660">1,050 runs on T4 GPUs</text>
+</g>
+
+<!-- testing -->
+<g transform="translate(1072,76)" font-size="21">
+ <rect width="208" height="74" rx="10" fill="#fff" stroke="#2e9c84" stroke-width="2"/><text x="14" y="32" font-weight="700">CBIS-DDSM folds</text><text x="14" y="60" fill="#5b6475">400 regions</text>
+ <rect y="88" width="208" height="74" rx="10" fill="#fff" stroke="#2e9c84" stroke-width="2"/><text x="14" y="120" font-weight="700">Second cohort</text><text x="14" y="148" fill="#5b6475">218 new patients</text>
+ <rect y="176" width="208" height="74" rx="10" fill="#fff" stroke="#2e9c84" stroke-width="2"/><text x="14" y="208" font-weight="700">DMID</text><text x="14" y="236" fill="#5b6475">301 lesions</text>
+ <rect y="264" width="208" height="74" rx="10" fill="#fff" stroke="#2e9c84" stroke-width="2"/><text x="14" y="296" font-weight="700">CSAW-S</text><text x="14" y="324" fill="#5b6475">20 lesions</text>
+ <rect y="352" width="208" height="74" rx="10" fill="#fff" stroke="#2e9c84" stroke-width="2"/><text x="14" y="384" font-weight="700">CDD-CESM</text><text x="14" y="412" fill="#5b6475">464 lesions</text>
+ <text x="0" y="480" font-weight="700" fill="#1f7563">no retraining</text>
+ <text x="0" y="512">same crop rule</text>
+ <text x="0" y="560">metric:</text>
+ <text x="0" y="590">Dice per image</text>
+</g>
+
+<!-- analysis -->
+<g transform="translate(1342,76)" font-size="21">
+ <text x="0" y="22" font-size="24" font-weight="700" fill="#5b2d96">Paired contrasts</text>
+ <text x="0" y="54">bootstrap over</text>
+ <text x="0" y="82">patients and seeds</text>
+ <g transform="translate(0,104)">
+  <rect x="120" y="0" width="64" height="124" fill="#d9d9d9"/>
+  <line x1="152" y1="0" x2="152" y2="124" stroke="#555" stroke-dasharray="4 4" stroke-width="2"/>
+  <line x1="100" y1="22" x2="196" y2="22" stroke="#2e9c84" stroke-width="5"/><circle cx="140" cy="22" r="7" fill="#2e9c84"/>
+  <line x1="134" y1="62" x2="172" y2="62" stroke="#2f6fb0" stroke-width="5"/><circle cx="152" cy="62" r="7" fill="#2f6fb0"/>
+  <line x1="188" y1="102" x2="232" y2="102" stroke="#c25e0a" stroke-width="5"/><circle cx="210" cy="102" r="7" fill="#c25e0a"/>
+  <text x="0" y="28" font-size="18" fill="#2e9c84">inconcl.</text>
+  <text x="0" y="68" font-size="18" fill="#2f6fb0">equivalent</text>
+  <text x="0" y="108" font-size="18" fill="#c25e0a">difference</text>
+  <text x="152" y="150" font-size="18" text-anchor="middle" fill="#5b6475">±0.02 margin</text>
+ </g>
+ <text x="0" y="290">Holm per family</text>
+ <text x="0" y="346" font-size="24" font-weight="700" fill="#5b2d96">Diagnostics</text>
+ <g transform="translate(0,364)">
+  <rect width="234" height="52" rx="10" fill="#fff" stroke="#7b4bb8" stroke-width="2"/><text x="14" y="34">code replacement</text>
+  <rect y="64" width="234" height="52" rx="10" fill="#fff" stroke="#7b4bb8" stroke-width="2"/><text x="14" y="98">closed form, R²</text>
+  <rect y="128" width="234" height="52" rx="10" fill="#fff" stroke="#7b4bb8" stroke-width="2"/><text x="14" y="162">weight change</text>
+  <rect y="192" width="234" height="52" rx="10" fill="#fff" stroke="#7b4bb8" stroke-width="2"/><text x="14" y="226">shots and noise</text>
+ </g>
+</g>
+</svg></div></body></html>

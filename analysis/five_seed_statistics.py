@@ -4,7 +4,7 @@
 # independent-seed resampling analysis for contrasts whose models do not share the decoder initialization (id, tr).
 # Usage: python analysis/five_seed_statistics.py results/five_seed/per_image results/five_seed/stats
 # (CSAW-S per-image scores are not in the public release; with them absent, the CSAW-S rows are skipped.)
-import sys, os, glob, numpy as np, pandas as pd
+import sys, os, glob, zlib, numpy as np, pandas as pd
 IN, OUT = sys.argv[1], sys.argv[2]; os.makedirs(OUT, exist_ok=True)
 B = 10_000; EQ = 0.02
 BLOCK = [('g_q', 'g_cl'), ('g_q', 'g_id'), ('g_cl', 'g_id'), ('p_q', 'p_cl'), ('p_q', 'p_id'), ('p_cl', 'p_id')]
@@ -86,6 +86,8 @@ ALL = []
 SETS = {'cbis': 'CBIS-DDSM test folds', 'frozen': 'Frozen CBIS-DDSM cohort', 'dmid': 'DMID', 'csaws': 'CSAW-S', 'cddcesm': 'CDD-CESM'}
 LEVELS = []
 for key, title in SETS.items():
+    if os.environ.get('QSEG_RNG_PER_SET'):   # audit fix: draws of a test set no longer depend on which other sets are present
+        rng = np.random.default_rng([0, zlib.crc32(key.encode())])
     d = load(key)
     if d is None: continue
     refs = [('dice', 'consensus')] + ([(c, c.replace('dice_', '')) for c in d.columns if c.startswith('dice_annotator')] if key == 'csaws' else [])

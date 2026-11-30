@@ -102,7 +102,7 @@ FAMS = {'A4 five seeds': [('g_q_wide', 'g_cl_fast'), ('g_q_wide', 'g_tr_wide'), 
         'PC global': [('g_z', 'g_id'), ('g_z', 'g_cl'), ('g_z', 'g_q'), ('g_z', 'g_tr')],
         'PC patch': [('p_z', 'p_id'), ('p_z', 'p_cl'), ('p_z', 'p_q'), ('p_z', 'p_tr')]}
 ROWS = []
-for key in ('cbis', 'frozen', 'dmid', 'cddcesm'):
+for key in ('cbis', 'frozen', 'dmid', 'csaws', 'cddcesm'):
     orig = read(f'{FIVE}/rev5_{key}_per_image*.csv.gz')
     add = pd.concat([x for x in (read(f'{ADD}/stage3_{key}_per_image*.csv.gz'), read(f'{ADD}/stage4_{key}_per_image*.csv.gz')) if x is not None],
                     ignore_index=True) if glob.glob(f'{ADD}/stage*_{key}_per_image*.csv.gz') else None

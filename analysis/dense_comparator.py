@@ -26,7 +26,7 @@ rng = np.random.default_rng(0); rows = []
 for a, b, seeds in [('g_cl_fast', 'g_cl', [0, 1, 2, 3, 4]), ('g_q_fast', 'g_q', [0, 1, 2, 3, 4]), ('g_q_fast', 'g_cl', [0, 1, 2, 3, 4]),
                     ('g_q_wide', 'g_cl', [0, 1, 2]), ('g_cl_fast', 'g_cl', [0, 1, 2]), ('g_q_wide', 'g_q', [0, 1, 2])]:
     r = boot(M(a, seeds), M(b, seeds), pat, rng)
-    rows.append(dict(contrast=f'{a} - {b}', seeds=''.join(map(str, seeds)), diff=r['diff'], ci_lo=r['ci_lo'], ci_hi=r['ci_hi'], p=r['p']))
+    rows.append(dict(contrast=f'{a} - {b}', seeds=f'{seeds[0]}-{seeds[-1]}', diff=r['diff'], ci_lo=r['ci_lo'], ci_hi=r['ci_hi'], p=r['p']))
 out = pd.DataFrame(rows)
 out.to_csv(f'{R}/additional_experiments/stats/dense_comparator.csv', index=False)
 print(out.round(4).to_string(index=False))

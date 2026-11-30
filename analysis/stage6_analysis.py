@@ -12,6 +12,7 @@ Usage: python analysis/stage6_analysis.py results/five_seed/per_image results/ad
 import glob
 import os
 import sys
+import zlib
 
 import numpy as np
 import pandas as pd
@@ -92,6 +93,8 @@ W_MODELS = ('g_q', 'g_cl', 'g_tr', 'g_id')
 rng = np.random.default_rng(6)
 ROWS, LEVELS = [], []
 for key in ('cbis', 'frozen', 'dmid', 'csaws', 'cddcesm'):
+    if os.environ.get('QSEG_RNG_PER_SET'):   # audit fix: draws of a test set no longer depend on which other sets are present
+        rng = np.random.default_rng([6, zlib.crc32(key.encode())])
     orig = read(f'{FIVE}/rev5_{key}_per_image*.csv.gz')
     add = pd.concat([x for x in (read(f'{ADD}/stage3_{key}_per_image*.csv.gz'), read(f'{ADD}/stage4_{key}_per_image*.csv.gz')) if x is not None],
                     ignore_index=True) if glob.glob(f'{ADD}/stage*_{key}_per_image*.csv.gz') else None

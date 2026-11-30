@@ -253,3 +253,22 @@ All reported runs were trained with TensorFlow 2.21.0 on NVIDIA T4 GPUs in Googl
 ## License
 
 MIT, see `LICENSE`.
+
+## Audit changes (1 Dec 2026, independent code audit)
+
+No change to models, training, evaluation or released results. All 74 released statistics tables were regenerated from the
+released per-image files and matched exactly (CSAW-S scores supplied separately).
+
+- `analysis/stage6_analysis.py`, `analysis/five_seed_statistics.py`, `analysis/additional_experiments.py`: optional
+  environment variable `QSEG_RNG_PER_SET=1` gives every test set its own bootstrap generator, so the intervals of one set no longer
+  depend on which other sets are present (e.g. CDD-CESM changed when the CSAW-S table was added). Without the variable the scripts
+  reproduce the released tables exactly.
+- `analysis/dense_comparator.py`: the `seeds` column is written as `0-4` / `0-2`; before, `01234` was read back as `1234`.
+- Stage 6 (W, A3+, A4+, PC; 190 runs; `protocols/PROTOCOL_stage6_prespecified.txt`): model code `src/qseg2_stage6.py`, runner
+  `src/p2_run_stage6.py`, per-image tables `results/p2_stage6/stage6_*_per_image.csv.gz`, statistics
+  `python analysis/stage6_analysis.py results/five_seed/per_image results/additional_experiments/per_image results/p2_stage6 results/p2_stage6/stats`.
+  The stage-6 statistics in `results/p2_stage6/stats/` were recomputed on 1 Dec 2026 with the CSAW-S tables, as the stage-6
+  protocol requires; an earlier version without CSAW-S differed only in one borderline CDD-CESM verdict (W, original seeds 0-2,
+  G:Q - G:D: equivalent without CSAW-S, inconclusive with it). CSAW-S per-image scores are not public, so without them the
+  CSAW-S rows are skipped and the CDD-CESM draws differ.
+- The source of the manuscript's pipeline figure (Fig. 1) is now in `figures/source/` (HTML + Playwright render script).

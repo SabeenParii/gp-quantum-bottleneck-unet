@@ -9,3 +9,6 @@ data/external/
 .DS_Store
 figures/manuscript/out/
 results/p2_stage6/stage6_csaws_per_image.csv.gz
+results/five_seed/per_image/rev5_csaws_per_image.csv.gz
+results/additional_experiments/per_image/stage3_csaws_per_image.csv.gz
+results/additional_experiments/per_image/stage4_csaws_per_image.csv.gz

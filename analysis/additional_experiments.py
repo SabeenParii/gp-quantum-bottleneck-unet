@@ -14,7 +14,7 @@
 # Further folders with per-image tables can be appended (they are searched in order). CSAW-S per-image scores are not in the
 # public release; without them the CSAW-S rows are skipped and the bootstrap draws of the following set (CDD-CESM) differ from
 # the released stage3_contrasts.csv and stage4_contrasts.csv, which were computed with all sets.
-import os, sys, glob, json
+import os, sys, glob, json, zlib
 import numpy as np, pandas as pd
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -76,6 +76,8 @@ FAM3 = [('E1 main', E1, None), ('E1 descriptive', E1D, None), ('E2 main', E2, No
 
 rng = np.random.default_rng(0); C3, L3 = [], []
 for key in SETS:
+    if os.environ.get('QSEG_RNG_PER_SET'):   # audit fix: draws of a test set no longer depend on which other sets are present
+        rng = np.random.default_rng([0, zlib.crc32(key.encode())])
     st, s3 = read('rev5', key), read('stage3', key)
     if st is None or s3 is None: print('stage 3: skipped', key); continue
     st = st[st.model.isin(STANDARD)]
@@ -99,6 +101,8 @@ FAM4 = [('E3 main', E3, [0, 1, 2]), ('E3 seed-0 descriptive', E3D, [0]), ('E1+ m
 
 rng = np.random.default_rng(0); C4, L4 = [], []
 for key in SETS:
+    if os.environ.get('QSEG_RNG_PER_SET'):   # audit fix: draws of a test set no longer depend on which other sets are present
+        rng = np.random.default_rng([0, zlib.crc32(key.encode())])
     s3, s4 = read('stage3', key), read('stage4', key)
     if s3 is None or s4 is None: print('stage 4: skipped', key); continue
     d = pd.concat([s3, s4], ignore_index=True); d = with_cluster(d[d.model.str.contains('fast|wide')])
