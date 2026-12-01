@@ -1,0 +1,37 @@
+Stage 7 - fresh-seed estimation of the tuned comparison and a trigonometric block with a constant term.
+Written before any stage-7 run was trained.
+
+Motivation (pre-submission review, 1 December 2026). (1) In A3 the learning-rate factor of each block was selected with the
+validation loss at seed 0, and seed 0 was then also used to estimate the contrasts. (2) The trigonometric block has no constant
+term, whereas the circuit and the dense block have one, and its weights were not audited.
+
+A. Training runs. Code, data, settings and evaluation as for the stage-6 runs (batch 16, Adam 1e-4, up to 200 epochs, early
+   stopping with patience 10 from epoch 15 on the validation loss, primary schedule 'train', Google Colab NVIDIA T4, one process
+   per run; runner p2_run_stage7.py, models in qseg2_stage7.py). Run folder: results/p2_stage7_runs_train.
+   G7 - global placement, every block at its factor selected in stage 6 (validation loss, seed 0, factor 1 included as a
+        candidate): g_q_fast (factor 100), g_cl (factor 1), g_tr (factor 1); folds 0-4; seeds 5-9 (75 runs).
+   TB - g_trb: the global trigonometric block z = tanh(A cos((pi/2) x + phi) + b) with a constant term b (initial value 0;
+        A and phi initialized exactly as g_tr of the same seed), factor 1; folds 0-4; seeds 0-4 (25 runs).
+   P7 - patch placement, every block at its selected factor: p_q (factor 1), p_cl_fast10 (factor 10), p_tr (factor 1);
+        folds 0-4; seeds 5-9 (75 runs).
+   Seeds 5-9 were never used for any run of this study, so no seed of G7 or P7 took part in the factor selection.
+   Run order: G7, TB, P7. A run that stops because of an infrastructure error is restarted from epoch 0; a run whose validation
+   loss is never finite is recorded as failed and reported. All runs are reported; none is discarded or repeated for its result.
+   Every run records the change of its slot weights from initialization (weight_change.json), the trigonometric blocks included.
+
+B. Evaluation as in stage 6: CBIS-DDSM test folds, second cohort, DMID, CSAW-S and CDD-CESM (notebook 45). Notebook 45 also audits
+   the weight change of the trigonometric blocks of the main and stage-6 runs (g_tr, p_tr) by rebuilding their initial weights
+   from the seed.
+
+C. Analysis (crossed bootstrap over seeds and clusters, B = 10,000, random numbers from [71, crc32(test set)]).
+   Confirmatory family T (G7 and P7, seeds 5-9): g_q_fast - g_cl, g_q_fast - g_tr, p_q - p_cl_fast10, p_q - p_tr, with Holm
+   correction over these four contrasts within each test set. The CBIS-DDSM test folds are the primary test set; the four
+   external sets are secondary.
+   Verdicts. A contrast is a difference if its 95% interval excludes zero and its Holm-adjusted p is below 0.05. A contrast that is
+   not a difference is equivalent if its 90% interval lies within +-0.02 Dice (two one-sided tests at 5%), and inconclusive
+   otherwise. A contrast that is a difference and whose 90% interval also lies within the margin is reported as "difference within
+   the margin". The 90% interval is the one that corresponds to two one-sided tests at the 5% level.
+   Secondary family TB (seeds 0-4): g_trb - g_tr and g_q - g_trb, Holm over the two, same verdicts.
+   Precision: the half-width of every 95% interval is reported. Seeds 5-9 are analysed alone; a pooled analysis of seeds 0-9 is
+   reported as a sensitivity analysis only.
+   All outcomes are reported, whatever their direction.
