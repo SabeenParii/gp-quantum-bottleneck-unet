@@ -4,7 +4,7 @@ trigonometric blocks at both placements (g_q - g_cl, g_q - g_tr, p_q - p_cl, p_q
 pathology (malignant; benign, including benign without callback), lesion size (mask fraction of the crop below or at
 least the median 0.109) and subtlety (1-3; 4-5). Crossed bootstrap over patients and seeds, B = 10,000, as in
 stage6_analysis.py; Holm over the four contrasts within each subgroup; random numbers from [72, crc32(subgroup)].
-Also the interaction: the contrast in one level minus the contrast in the other, bootstrapped jointly (same patient and
+Equivalence: 95% interval within +-0.02 (the rule of the main text). Also the interaction: the contrast in one level minus the contrast in the other, bootstrapped jointly (same patient and
 seed draws), with a 95% percentile interval.
 Usage: python analysis/subgroup_analysis.py results/five_seed/per_image data results/subgroups"""
 import os
@@ -77,7 +77,7 @@ for var in ('pathology_g', 'size_g', 'subtlety_g'):
             r['p_holm'] = h
             r['protocol_rule'] = ('higher' if r['diff'] > 0 else 'lower') if exc else 'inconclusive'
             r['holm'] = ('higher' if r['diff'] > 0 else 'lower') if h < 0.05 else 'inconclusive'
-            r['equivalent'] = bool(r['ci90_lo'] > -0.02 and r['ci90_hi'] < 0.02)
+            r['equivalent'] = bool(r['ci_lo'] > -0.02 and r['ci_hi'] < 0.02)
         rows += res
     # interaction: level 1 minus level 0, independent bootstrap of the two disjoint image sets
     for a, b in PAIRS:
