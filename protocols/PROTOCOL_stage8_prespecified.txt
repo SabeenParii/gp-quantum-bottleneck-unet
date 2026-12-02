@@ -1,0 +1,37 @@
+Stage 8 - circuit without entanglement, positive and handicapped controls, and a residual slot.
+Written before any stage-8 run was trained.
+
+Motivation (pre-submission review, 2 December 2026). (1) The entangling gates were not isolated in this study: the circuit and
+the trigonometric block differ in the CNOT-generated product terms, the constant term and the tanh. (2) The design has no
+positive control, so a null result cannot separate "the circuit adds nothing" from "this slot cannot show a difference between
+any 20-weight blocks". (3) Published hybrid U-Nets often keep a residual path around the quantum block, whereas our slot
+replaces the bottleneck map.
+
+A. Training runs. Code, data, settings and evaluation as for the stage-7 runs (batch 16, Adam 1e-4, up to 200 epochs, early
+   stopping with patience 10 from epoch 15 on the validation loss, schedule 'train', Google Colab NVIDIA T4, one process per run;
+   runner p2_run_stage8.py, models in qseg2_stage8.py). Run folder: results/p2_stage8_runs_train. Folds 0-4, seeds 5-9 for
+   every model, so that the A5 runs of stage 7 (seeds 5-9) are the comparators. Every model starts from the initial weights of
+   g_q or p_q of the same seed in all common layers (checked before each run).
+   Q0  - circuit without the ring of CNOT gates, same encoding, rotations and initial angles as the circuit:
+         g_q0_fast (global, slot learning rate x100, as g_q_fast in A5) and p_q0 (patch, shared rate, as p_q in A5). 50 runs.
+   PC  - g_mlp, a wider classical block 4 -> 64 -> 4 with tanh at the shared rate (positive control, a block that can change the
+         code more than any 20-weight block), and g_clfrz, the dense block frozen at its initial weights (handicapped control,
+         a block that cannot adapt the code). 50 runs.
+   RES - residual slot at global placement: the decoder receives the bottleneck map plus the tiled slot output.
+         g_q_fast_res (x100), g_cl_res and g_tr_res (shared rate), the factors of A5. 75 runs.
+   Run order Q0, PC, RES. 175 runs. A run that stops because of an infrastructure error is restarted from epoch 0; a run whose
+   validation loss is never finite is recorded as failed and reported. No run is discarded or repeated for its result.
+
+B. Evaluation as in stage 7: CBIS-DDSM test folds (primary), second cohort, DMID, CSAW-S and CDD-CESM (notebook 47).
+
+C. Analysis (crossed bootstrap over seeds and patients, B = 10,000, random numbers from [81, crc32(test set)]; p value by
+   inverting the percentile interval). Seeds 5-9.
+   Family Q0 (Holm over four within each test set): g_q_fast - g_q0_fast, p_q - p_q0, g_q0_fast - g_tr, p_q0 - p_tr.
+   Family PC (Holm over two): g_mlp - g_cl, g_clfrz - g_cl.
+   Family RES (Holm over two): g_q_fast_res - g_cl_res, g_q_fast_res - g_tr_res. Descriptive: g_cl_res - g_cl,
+   g_q_fast_res - g_q_fast (effect of the residual path).
+   Verdicts. Difference: Holm-adjusted p below 0.05 (then the 95% interval excludes zero). Equivalent: 95% interval within
+   +-0.02 Dice, the rule of the main text; the 90% interval is reported beside it. Otherwise inconclusive.
+   Detectability: for every A5 and stage-8 contrast on the CBIS-DDSM folds, the difference detectable with 80% power,
+   2.8 bootstrap standard errors. The positive control counts as detected if g_mlp - g_cl or g_clfrz - g_cl is a difference.
+   All outcomes are reported, whatever their direction.
