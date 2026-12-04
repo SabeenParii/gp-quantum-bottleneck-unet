@@ -51,6 +51,10 @@ dn = W7[(W7.model == 'g_cl') & (W7.layer == 'classical_replacement')].rel_change
 claim('4.6', 'audit: wider block changed by a median of 1.9%, A5 dense block by 0.64%', f'{100 * blk:.2f}%; {100 * dn:.2f}%', 'round', round(100 * blk, 1) == 1.9 and round(100 * dn, 2) == 0.64)
 det = S8[(S8.set == 'cbis') & S8.family.isin(['Q0', 'PC', 'RES'])].detectable_80
 claim('4.6, Table 8', 'detectable differences with 80% power on the CBIS-DDSM folds 0.020 to 0.051', f'{det.min():.4f} to {det.max():.4f}', 'round', round(det.min(), 3) == 0.020 and round(det.max(), 3) == 0.051)
+a5d = S8[(S8.set == 'cbis') & (S8.family == 'A5 (detectability)')].detectable_80
+claim('4.6', 'A5 detectable differences 0.017 to 0.049', f'{a5d.min():.4f} to {a5d.max():.4f}', 'round', round(a5d.min(), 3) == 0.017 and round(a5d.max(), 3) == 0.049)
+u = g8('cddcesm', 'g_q0_fast - g_tr')
+claim('4.6', 'G: Q0 vs Tr on CDD-CESM: unadjusted CI 0.002 to 0.036, not significant after Holm', f'({u.ci_lo:.4f}, {u.ci_hi:.4f}) Holm {u.p_holm:.3f}', 'round; Holm p >= 0.05', round(u.ci_lo, 3) == 0.002 and round(u.ci_hi, 3) == 0.036 and u.p_holm >= 0.05)
 T = pd.DataFrame(rows); T.to_csv('results/p2_stage8/claim_table_p2.csv', index=False)
 pd.set_option('display.width', 250); pd.set_option('display.max_colwidth', 90)
 print(T[['where', 'claim', 'value', 'holds']].to_string(index=False))

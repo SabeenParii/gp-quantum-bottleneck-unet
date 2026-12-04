@@ -36,7 +36,7 @@ Family & Contrast & CBIS-DDSM folds & Second cohort & DMID & CSAW-S & CDD-CESM \
 ''' + '\n'.join(lines) + r'''
 \bottomrule
 \end{tabular}
-\tabnote{Mean difference in Dice; 95\% CI for the CBIS-DDSM folds and the second cohort. Holm correction within each family and test set: four contrasts in Q0, two in PC and two in RES. * Holm-adjusted $p<0.05$. $^\dagger$ 95\% CI within $\pm0.02$. MLP, a classical block 4 to 64 to 4 with tanh; frozen D, the dense block kept at its initial weights; G-res, global block added to the bottleneck map instead of replacing it. Q0, the A5 comparators Q, D and Tr, and the RES blocks used the learning-rate factors of A5. On the CBIS-DDSM folds, the differences detectable with 80\% power were ''' + f'{det.min():.3f} to {det.max():.3f}' + r'''. Supplementary Material 2, Table K1, gives every interval.}
+\tabnote{Mean difference in Dice; 95\% CI for the CBIS-DDSM folds and the second cohort. Holm correction within each family and test set: four contrasts in Q0, two in PC and two in RES. * Holm-adjusted $p<0.05$. $^\dagger$ 95\% CI within $\pm0.02$. MLP, a classical block 4 to 64 to 4 with tanh; frozen D, the dense block kept at its initial weights; G-res, global block added to the bottleneck map instead of replacing it. Q0, the A5 comparators Q, D and Tr, and the RES blocks used the learning-rate factors of A5. On the CBIS-DDSM folds, the differences detectable with 80\% power for these contrasts were ''' + f'{det.min():.3f} to {det.max():.3f}' + r'''. Supplementary Material 2, Table K1, gives every interval.}
 \end{table*}
 '''
 open(sys.argv[2], 'w').write(out)

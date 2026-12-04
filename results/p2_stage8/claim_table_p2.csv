@@ -16,3 +16,5 @@ where,claim,value,criterion,holds
 "abstract, 4.6",residual path lowered DMID Dice by 0.064 and 0.084 (0.06 to 0.08),"-0.0638, -0.0839",round,True
 4.6,"audit: wider block changed by a median of 1.9%, A5 dense block by 0.64%",1.94%; 0.64%,round,True
 "4.6, Table 8",detectable differences with 80% power on the CBIS-DDSM folds 0.020 to 0.051,0.0200 to 0.0505,round,True
+4.6,A5 detectable differences 0.017 to 0.049,0.0166 to 0.0491,round,True
+4.6,"G: Q0 vs Tr on CDD-CESM: unadjusted CI 0.002 to 0.036, not significant after Holm","(0.0023, 0.0359) Holm 0.094",round; Holm p >= 0.05,True

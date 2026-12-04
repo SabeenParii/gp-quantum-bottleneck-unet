@@ -1,6 +1,6 @@
 # gp-quantum-bottleneck-unet
 
-Code, data tables and per-image results for the study **"Quantum bottleneck or angle encoding? Controlled comparisons with trigonometric layers in U-Net mammographic mass segmentation."** (Version v2.3.2. Versions up to v2.1.0 accompany the earlier three-seed analysis of the same experiment.)
+Code, data tables and per-image results for the study **"Quantum bottleneck or angle encoding? Controlled comparisons, a positive control and slot design in U-Net mammographic mass segmentation."** (Version v2.4.0. Versions up to v2.1.0 accompany the earlier three-seed analysis of the same experiment.)
 
 A simulated 4-qubit, 2-layer parameterized quantum circuit is placed in the bottleneck slot of a U-Net in two ways:
 
@@ -195,6 +195,14 @@ The experiments with trained blocks A1, A2, A3 and A4 of the manuscript are E1 (
 1. **Statistics, tables and figures from the released per-image results** (any computer, minutes): the commands above. The bootstrap is seeded, so every reported estimate, CI and p-value is reproduced exactly.
 2. **Inference from trained models** (notebooks 14, 20, 23, 24; T4 GPU): needs the saved checkpoints. The 190 checkpoints are not included in the release because of their size; they are retained by the author and are available on request. GPU inference is not bit-reproducible, so re-scored Dice values can differ from the released ones in the third or fourth decimal (the notebooks report this difference).
 3. **Retraining** (notebooks 11–13; 5 to 28 minutes per run, about 43 GPU hours for all 190 runs on T4 or L4 GPUs, from `run_records.csv`): reproduces the experiment but not the exact weights, because GPU training is not deterministic.
+
+## Changes in v2.4.0
+
+- Stages 6 to 8 of the experiments, each with a protocol written before its runs (`protocols/`): stage 6 (seed-wave retraining, five-seed A3 and A4, empty-slot control), stage 7 (fresh-seed tuned comparison A5 and the trigonometric block with a constant term) and stage 8 (circuit without CNOT gates, positive and handicapped controls, residual slot; 175 runs).
+- Results of stage 8: per-image tables of the CBIS-DDSM folds, the second cohort, DMID and CDD-CESM, contrasts, levels and the block weight audit (`results/p2_stage8/`). CSAW-S per-image scores are not redistributed.
+- Stage 9 (positive control with blocks that train, slot learning rate x100): protocol, code, notebooks 48 and 49 and the analysis script, all committed before any stage-9 run. Results will follow in a later version.
+- `analysis/claim_check_p2.py` checks the claims of the manuscript against the result files.
+- Fig. 1 source with 1,400 runs; title of the study as in the manuscript.
 
 ## Changes in v2.3.2
 
