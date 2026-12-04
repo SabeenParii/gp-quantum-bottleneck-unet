@@ -1,0 +1,32 @@
+Stage 9 - positive control with blocks that train.
+Written before any stage-9 run was trained.
+
+Motivation (pre-submission review, 4 December 2026). In stage 8 the positive control was not detected on the CBIS-DDSM
+folds, but at the shared learning rate the wider block changed by a median of 1.9% and the dense block of A5 by 0.64%, so
+the frozen and the trained dense block were nearly the same model. A failed control then cannot separate "the slot cannot
+show a difference between blocks" from "the blocks did not train".
+
+A. Training runs. Code, data, settings and evaluation as for the stage-8 runs (batch 16, Adam 1e-4, up to 200 epochs, early
+   stopping with patience 10 from epoch 15 on the validation loss, schedule 'train', Google Colab NVIDIA T4, one process per
+   run; runner p2_run_stage9.py, models in qseg2_stage9.py). Run folder: results/p2_stage9_runs_train. Folds 0-4, seeds 5-9.
+   g_cl_fast   the Dense(4) block with the slot learning rate x100 (as in A1), 25 runs.
+   g_mlp_fast  the classical 4 -> 64 -> 4 block with tanh of stage 8, both layers with the slot learning rate x100, 25 runs.
+   Both start from the initial weights of g_q of the same seed in all common layers and from the block values of g_cl and
+   g_mlp of the same seed (checked before each run). Run order: seed by seed, fold by fold, g_cl_fast before g_mlp_fast.
+   50 runs. A run that stops because of an infrastructure error is restarted from epoch 0; a run whose validation loss is
+   never finite is recorded as failed and reported. No run is discarded or repeated for its result.
+
+B. Evaluation as in stage 8: CBIS-DDSM test folds (primary), second cohort, DMID, CSAW-S and CDD-CESM.
+
+C. Analysis (crossed bootstrap over seeds and patients, B = 10,000, random numbers from [91, crc32(test set)]; p value by
+   inverting the percentile interval). Seeds 5-9.
+   Family PC2 (Holm over two within each test set): g_clfrz - g_cl_fast and g_mlp_fast - g_cl_fast, with g_clfrz from stage 8.
+   Detection rule: the positive control counts as detected if either PC2 contrast is a difference on the CBIS-DDSM folds,
+   the primary test set. Results on the other test sets are secondary.
+   Secondary: g_q_fast - g_cl_fast, the circuit of A5 against the dense block at the same factor 100.
+   Descriptive: g_cl_fast - g_cl and g_mlp_fast - g_mlp (effect of the rate), and the block weight change.
+   Verdicts as in stage 8: difference if the Holm-adjusted p is below 0.05; equivalent if the 95% interval lies within
+   +-0.02 Dice; otherwise inconclusive. Detectability: 2.8 bootstrap standard errors, the difference detectable with 80% power.
+   Interpretation fixed now. Detected: the slot can show a difference between blocks that train, and the failure of the
+   stage-8 control is attributed to the shared learning rate. Not detected: the slot did not show a difference even between
+   blocks that train. All outcomes are reported, whatever their direction.
