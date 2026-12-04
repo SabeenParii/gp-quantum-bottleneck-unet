@@ -1,0 +1,76 @@
+done cbis
+done frozen
+done dmid
+done csaws
+done cddcesm
+    set             family                contrast    diff   ci_lo   ci_hi  p_holm                      verdict  detectable_80
+   cbis                 Q0    g_q_fast - g_q0_fast  0.0060 -0.0165  0.0274  1.0000                 inconclusive         0.0313
+   cbis                 Q0              p_q - p_q0  0.0112 -0.0033  0.0285  0.5944                 inconclusive         0.0227
+   cbis                 Q0        g_q0_fast - g_tr -0.0076 -0.0294  0.0113  1.0000                 inconclusive         0.0290
+   cbis                 Q0             p_q0 - p_tr -0.0046 -0.0248  0.0140  1.0000                 inconclusive         0.0277
+   cbis                 PC            g_mlp - g_cl  0.0008 -0.0340  0.0321  0.9520                 inconclusive         0.0472
+   cbis                 PC          g_clfrz - g_cl  0.0281 -0.0034  0.0674  0.1924                 inconclusive         0.0505
+   cbis                RES g_q_fast_res - g_cl_res -0.0094 -0.0250  0.0031  0.3400                 inconclusive         0.0200
+   cbis                RES g_q_fast_res - g_tr_res -0.0093 -0.0285  0.0038  0.3400                 inconclusive         0.0231
+   cbis    RES descriptive         g_cl_res - g_cl  0.1090  0.0659  0.1623  0.0002                  descriptive         0.0689
+   cbis    RES descriptive g_q_fast_res - g_q_fast  0.0771  0.0469  0.1076  0.0002                  descriptive         0.0434
+   cbis A5 (detectability)         g_q_fast - g_cl  0.0225 -0.0113  0.0574  0.8088                  descriptive         0.0491
+   cbis A5 (detectability)         g_q_fast - g_tr -0.0016 -0.0202  0.0150  1.0000                  descriptive         0.0252
+   cbis A5 (detectability)       p_q - p_cl_fast10  0.0053 -0.0081  0.0222  1.0000                  descriptive         0.0216
+   cbis A5 (detectability)              p_q - p_tr  0.0066 -0.0050  0.0183  0.8088                  descriptive         0.0166
+ frozen                 Q0    g_q_fast - g_q0_fast  0.0083 -0.0113  0.0270  0.8224                 inconclusive         0.0274
+ frozen                 Q0              p_q - p_q0  0.0104 -0.0006  0.0244  0.2856                 inconclusive         0.0179
+ frozen                 Q0        g_q0_fast - g_tr -0.0092 -0.0234  0.0053  0.6510                 inconclusive         0.0205
+ frozen                 Q0             p_q0 - p_tr -0.0056 -0.0228  0.0107  0.8224                 inconclusive         0.0239
+ frozen                 PC            g_mlp - g_cl -0.0029 -0.0333  0.0221  0.8916                 inconclusive         0.0396
+ frozen                 PC          g_clfrz - g_cl  0.0247 -0.0032  0.0598  0.2176                 inconclusive         0.0450
+ frozen                RES g_q_fast_res - g_cl_res -0.0079 -0.0185 -0.0011  0.0236 difference within the margin         0.0125
+ frozen                RES g_q_fast_res - g_tr_res -0.0058 -0.0191  0.0054  0.3724                   equivalent         0.0176
+ frozen    RES descriptive         g_cl_res - g_cl  0.1059  0.0634  0.1597  0.0002                  descriptive         0.0688
+ frozen    RES descriptive g_q_fast_res - g_q_fast  0.0762  0.0496  0.1056  0.0002                  descriptive         0.0400
+ frozen A5 (detectability)         g_q_fast - g_cl  0.0218 -0.0124  0.0554  0.8712                  descriptive         0.0484
+ frozen A5 (detectability)         g_q_fast - g_tr -0.0009 -0.0240  0.0150  1.0000                  descriptive         0.0279
+ frozen A5 (detectability)       p_q - p_cl_fast10  0.0071 -0.0049  0.0232  1.0000                  descriptive         0.0201
+ frozen A5 (detectability)              p_q - p_tr  0.0048 -0.0065  0.0153  1.0000                  descriptive         0.0156
+   dmid                 Q0    g_q_fast - g_q0_fast -0.0008 -0.0362  0.0362  1.0000                 inconclusive         0.0517
+   dmid                 Q0              p_q - p_q0  0.0397 -0.0077  0.0861  0.3392                 inconclusive         0.0670
+   dmid                 Q0        g_q0_fast - g_tr  0.0171 -0.0228  0.0605  1.0000                 inconclusive         0.0595
+   dmid                 Q0             p_q0 - p_tr -0.0069 -0.0814  0.0660  1.0000                 inconclusive         0.1053
+   dmid                 PC            g_mlp - g_cl -0.0036 -0.0414  0.0333  0.8504                 inconclusive         0.0534
+   dmid                 PC          g_clfrz - g_cl  0.0269  0.0077  0.0507  0.0004                   difference         0.0307
+   dmid                RES g_q_fast_res - g_cl_res -0.0135 -0.0385  0.0152  0.6596                 inconclusive         0.0384
+   dmid                RES g_q_fast_res - g_tr_res -0.0255 -0.0799  0.0143  0.6596                 inconclusive         0.0672
+   dmid    RES descriptive         g_cl_res - g_cl -0.0638 -0.1175 -0.0088  0.0240                  descriptive         0.0777
+   dmid    RES descriptive g_q_fast_res - g_q_fast -0.0839 -0.1115 -0.0577  0.0002                  descriptive         0.0385
+   dmid A5 (detectability)         g_q_fast - g_cl  0.0065 -0.0258  0.0372  0.6898                  descriptive         0.0450
+   dmid A5 (detectability)         g_q_fast - g_tr  0.0163 -0.0039  0.0335  0.4224                  descriptive         0.0267
+   dmid A5 (detectability)       p_q - p_cl_fast10  0.0360 -0.0160  0.0865  0.5532                  descriptive         0.0732
+   dmid A5 (detectability)              p_q - p_tr  0.0328 -0.0257  0.0997  0.6480                  descriptive         0.0895
+  csaws                 Q0    g_q_fast - g_q0_fast -0.0053 -0.0235  0.0121  1.0000                 inconclusive         0.0255
+  csaws                 Q0              p_q - p_q0  0.0004 -0.0147  0.0157  1.0000                   equivalent         0.0217
+  csaws                 Q0        g_q0_fast - g_tr  0.0046 -0.0274  0.0349  1.0000                 inconclusive         0.0446
+  csaws                 Q0             p_q0 - p_tr  0.0191 -0.0046  0.0485  0.5056                 inconclusive         0.0379
+  csaws                 PC            g_mlp - g_cl -0.0003 -0.0292  0.0305  1.0000                 inconclusive         0.0427
+  csaws                 PC          g_clfrz - g_cl  0.0107 -0.0173  0.0535  1.0000                 inconclusive         0.0506
+  csaws                RES g_q_fast_res - g_cl_res  0.0006 -0.0174  0.0194  1.0000                   equivalent         0.0263
+  csaws                RES g_q_fast_res - g_tr_res -0.0062 -0.0314  0.0190  1.0000                 inconclusive         0.0361
+  csaws    RES descriptive         g_cl_res - g_cl  0.0639  0.0265  0.1188  0.0002                  descriptive         0.0659
+  csaws    RES descriptive g_q_fast_res - g_q_fast  0.0594  0.0318  0.0856  0.0002                  descriptive         0.0384
+  csaws A5 (detectability)         g_q_fast - g_cl  0.0052 -0.0210  0.0427  1.0000                  descriptive         0.0455
+  csaws A5 (detectability)         g_q_fast - g_tr -0.0007 -0.0323  0.0230  1.0000                  descriptive         0.0395
+  csaws A5 (detectability)       p_q - p_cl_fast10 -0.0028 -0.0287  0.0225  1.0000                  descriptive         0.0366
+  csaws A5 (detectability)              p_q - p_tr  0.0195 -0.0042  0.0434  0.4432                  descriptive         0.0340
+cddcesm                 Q0    g_q_fast - g_q0_fast -0.0091 -0.0300  0.0097  1.0000                 inconclusive         0.0283
+cddcesm                 Q0              p_q - p_q0  0.0083 -0.0102  0.0266  1.0000                 inconclusive         0.0262
+cddcesm                 Q0        g_q0_fast - g_tr  0.0191  0.0023  0.0359  0.0944                 inconclusive         0.0240
+cddcesm                 Q0             p_q0 - p_tr  0.0087 -0.0134  0.0348  1.0000                 inconclusive         0.0344
+cddcesm                 PC            g_mlp - g_cl -0.0021 -0.0285  0.0211  0.9170                 inconclusive         0.0354
+cddcesm                 PC          g_clfrz - g_cl  0.0144 -0.0008  0.0374  0.1612                 inconclusive         0.0273
+cddcesm                RES g_q_fast_res - g_cl_res -0.0051 -0.0154  0.0055  0.6700                   equivalent         0.0149
+cddcesm                RES g_q_fast_res - g_tr_res -0.0086 -0.0306  0.0086  0.6700                 inconclusive         0.0280
+cddcesm    RES descriptive         g_cl_res - g_cl  0.0354  0.0114  0.0631  0.0020                  descriptive         0.0369
+cddcesm    RES descriptive g_q_fast_res - g_q_fast  0.0212  0.0057  0.0378  0.0046                  descriptive         0.0229
+cddcesm A5 (detectability)         g_q_fast - g_cl  0.0091 -0.0148  0.0327  0.9040                  descriptive         0.0340
+cddcesm A5 (detectability)         g_q_fast - g_tr  0.0100  0.0002  0.0205  0.1404                  descriptive         0.0145
+cddcesm A5 (detectability)       p_q - p_cl_fast10  0.0048 -0.0148  0.0239  0.9040                  descriptive         0.0277
+cddcesm A5 (detectability)              p_q - p_tr  0.0170  0.0048  0.0297  0.0184                  descriptive         0.0178

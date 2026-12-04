@@ -15,10 +15,12 @@ import numpy as np
 import pandas as pd
 
 FIVE, ADD, S6, S7, S8, OUT = sys.argv[1:7]
+_OUT8 = OUT
 sys.argv = sys.argv[:5]
 src = open(os.path.join(os.path.dirname(__file__), 'stage6_analysis.py')).read()
 src = src[:src.index("W_MODELS = ('g_q'")]
 exec(src)                                    # holm, matrix, boot, family, read, add_cluster, B, EQ
+OUT = _OUT8          # the stage-6 source redefines OUT; restore the stage-8 output folder
 os.makedirs(OUT, exist_ok=True)
 
 
