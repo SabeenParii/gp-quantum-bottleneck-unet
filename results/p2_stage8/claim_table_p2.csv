@@ -1,0 +1,18 @@
+where,claim,value,criterion,holds
+"abstract, conclusion, highlights",A5: circuit did not differ significantly from D or Tr on the CBIS-DDSM folds,"0.759, 1.000, 1.000, 0.759",every Holm p >= 0.05,True
+"abstract, conclusion, highlights, 4.6",positive control not detected on the CBIS-DDSM folds (MLP and frozen D vs D),"0.952, 0.192",both Holm p >= 0.05,True
+4.6,"MLP vs D +0.001 (-0.034, 0.032); frozen vs D +0.028 (-0.003, 0.067)","0.0008 (-0.0340, 0.0321); 0.0281 (-0.0034, 0.0674)",round,True
+4.6,second cohort agreed (PC inconclusive),"inconclusive, inconclusive",both inconclusive,True
+4.6,"DMID: frozen D above trained D by 0.027 (0.008, 0.051), a difference","0.0269 (0.0077, 0.0507) difference",round; difference,True
+4.6,only that PC contrast was a difference,inconclusive,no other difference,True
+"abstract, conclusion, highlights, 4.6",removing the CNOT ring changed no result significantly,min Holm p 0.094,no Q0 contrast a difference on any set,True
+4.6,Q0 contrasts inconclusive except P: Q vs Q0 on CSAW-S (equivalent),csaws:p_q - p_q0,exactly that one,True
+4.6,"G: Q vs Q0 +0.006 (-0.016, 0.027); P: +0.011 (-0.003, 0.028)","0.0060 (-0.0165, 0.0274); 0.0112 (-0.0033, 0.0285)",round,True
+4.6,residual slot: circuit did not differ from D or Tr on the CBIS-DDSM folds,"inconclusive, inconclusive",no difference,True
+4.6,"second cohort: residual Q 0.008 below D (-0.019, -0.001), difference within the margin","-0.0079 (-0.0185, -0.0011) difference within the margin",round; verdict,True
+4.6,residual Q equivalent to Tr on the second cohort and to D on CSAW-S and CDD-CESM,equivalent equivalent equivalent,all equivalent,True
+"abstract, conclusion, 4.6","residual path raised CBIS Dice by 0.109 (0.066, 0.162) and 0.077 (0.047, 0.108), i.e. 0.08 to 0.11","0.1090 (0.0659, 0.1623); 0.0771 (0.0469, 0.1076)",round,True
+4.6,residual models reached 0.71 to 0.72 on the CBIS-DDSM folds,"0.7174, 0.7080, 0.7174",round to 0.71-0.72,True
+"abstract, 4.6",residual path lowered DMID Dice by 0.064 and 0.084 (0.06 to 0.08),"-0.0638, -0.0839",round,True
+4.6,"audit: wider block changed by a median of 1.9%, A5 dense block by 0.64%",1.94%; 0.64%,round,True
+"4.6, Table 8",detectable differences with 80% power on the CBIS-DDSM folds 0.020 to 0.051,0.0200 to 0.0505,round,True
