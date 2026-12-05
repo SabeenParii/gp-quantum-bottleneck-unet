@@ -196,6 +196,13 @@ The experiments with trained blocks A1, A2, A3 and A4 of the manuscript are E1 (
 2. **Inference from trained models** (notebooks 14, 20, 23, 24; T4 GPU): needs the saved checkpoints. The 190 checkpoints are not included in the release because of their size; they are retained by the author and are available on request. GPU inference is not bit-reproducible, so re-scored Dice values can differ from the released ones in the third or fourth decimal (the notebooks report this difference).
 3. **Retraining** (notebooks 11–13; 5 to 28 minutes per run, about 43 GPU hours for all 190 runs on T4 or L4 GPUs, from `run_records.csv`): reproduces the experiment but not the exact weights, because GPU training is not deterministic.
 
+## Changes in v2.5.0
+
+- Results of stage 9 (positive control with blocks that train, slot learning rate x100; 50 runs, seeds 5 to 9): per-image tables of the CBIS-DDSM folds, the second cohort, DMID and CDD-CESM, contrasts and levels (`results/p2_stage9/stats/`, from `analysis/stage9_analysis.py`) and the block weight audit (`results/p2_stage9/stage9_weight_change.csv`). The control was not detected on the CBIS-DDSM folds.
+- `analysis/claim_check_p2.py` checks the stage-9 claims of the manuscript.
+- Fig. 1 source with 1,450 runs.
+- CSAW-S per-image scores are no longer tracked. Version 2.4.0 included `results/p2_stage8/stage8_csaws_per_image.csv.gz` by mistake, although this README said that CSAW-S per-image scores are not redistributed; the file was removed from the current version.
+
 ## Changes in v2.4.0
 
 - Stages 6 to 8 of the experiments, each with a protocol written before its runs (`protocols/`): stage 6 (seed-wave retraining, five-seed A3 and A4, empty-slot control), stage 7 (fresh-seed tuned comparison A5 and the trigonometric block with a constant term) and stage 8 (circuit without CNOT gates, positive and handicapped controls, residual slot; 175 runs).

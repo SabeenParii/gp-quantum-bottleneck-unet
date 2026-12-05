@@ -55,6 +55,31 @@ a5d = S8[(S8.set == 'cbis') & (S8.family == 'A5 (detectability)')].detectable_80
 claim('4.6', 'A5 detectable differences 0.017 to 0.049', f'{a5d.min():.4f} to {a5d.max():.4f}', 'round', round(a5d.min(), 3) == 0.017 and round(a5d.max(), 3) == 0.049)
 u = g8('cddcesm', 'g_q0_fast - g_tr')
 claim('4.6', 'G: Q0 vs Tr on CDD-CESM: unadjusted CI 0.002 to 0.036, not significant after Holm', f'({u.ci_lo:.4f}, {u.ci_hi:.4f}) Holm {u.p_holm:.3f}', 'round; Holm p >= 0.05', round(u.ci_lo, 3) == 0.002 and round(u.ci_hi, 3) == 0.036 and u.p_holm >= 0.05)
+S9 = pd.read_csv('results/p2_stage9/stats/stage9_contrasts.csv')
+W9 = pd.read_csv('results/p2_stage9/stage9_weight_change.csv')
+g9 = lambda s, c: S9[(S9.set == s) & (S9.contrast == c)].iloc[0]
+p9 = S9[(S9.set == 'cbis') & (S9.family == 'PC2')]
+claim('abstract, conclusion, highlights, 4.7', 'stage nine: positive control with fast blocks not detected on the CBIS-DDSM folds', ', '.join(f'{p:.3f}' for p in p9.p_holm), 'both Holm p >= 0.05', (p9.p_holm >= 0.05).all() and len(p9) == 2)
+a, b = g9('cbis', 'g_clfrz - g_cl_fast'), g9('cbis', 'g_mlp_fast - g_cl_fast')
+claim('4.7, Table 9', 'frozen vs D-fast 0.000 (-0.021, 0.019); MLP-fast vs D-fast 0.019 (-0.0003, 0.036), Holm p 0.11',
+      f"{a['diff']:.4f} ({a.ci_lo:.4f}, {a.ci_hi:.4f}); {b['diff']:.4f} ({b.ci_lo:.4f}, {b.ci_hi:.4f}) p {b.p_holm:.3f}", 'round',
+      [round(x, 3) for x in (a['diff'], a.ci_lo, a.ci_hi, b['diff'], b.ci_hi)] == [0.0, -0.021, 0.019, 0.019, 0.036] and round(b.ci_lo, 4) == -0.0003 and round(b.p_holm, 2) == 0.11)
+claim('4.7', 'second cohort agreed (PC2 inconclusive)', ', '.join(S9[(S9.set == 'frozen') & (S9.family == 'PC2')].verdict), 'both inconclusive', (S9[(S9.set == 'frozen') & (S9.family == 'PC2')].verdict == 'inconclusive').all())
+c = g9('cddcesm', 'g_mlp_fast - g_cl_fast')
+claim('4.7', 'CDD-CESM: MLP-fast above D-fast by 0.013 (0.004, 0.024), a difference', f"{c['diff']:.4f} ({c.ci_lo:.4f}, {c.ci_hi:.4f}) {c.verdict}", 'round; difference', [round(x, 3) for x in (c['diff'], c.ci_lo, c.ci_hi)] == [0.013, 0.004, 0.024] and c.verdict == 'difference')
+eqv = [g9(s, 'g_clfrz - g_cl_fast').verdict for s in ('dmid', 'csaws', 'cddcesm')]
+claim('4.7', 'frozen and fast dense block equivalent on DMID, CSAW-S and CDD-CESM', ', '.join(eqv), 'all equivalent', all(v == 'equivalent' for v in eqv))
+other9 = S9[(S9.family == 'PC2') & ~((S9.set == 'cddcesm') & (S9.contrast == 'g_mlp_fast - g_cl_fast'))]
+claim('4.7', 'no other PC2 difference', ', '.join(other9.verdict.unique()), 'no other difference', not other9.verdict.str.startswith('difference').any())
+sq = S9[S9.family == 'Secondary']
+claim('4.7', 'circuit at the same factor did not differ significantly from D-fast on any test set', ', '.join(sq.verdict), 'no difference', not sq.verdict.str.startswith('difference').any())
+dd = [g9('cbis', 'g_cl_fast - g_cl')['diff'], g9('cbis', 'g_mlp_fast - g_mlp')['diff']]
+claim('4.7', 'faster rate raised Dice by 0.028 (dense) and 0.046 (wider), descriptive', f'{dd[0]:.4f}, {dd[1]:.4f}', 'round', [round(x, 3) for x in dd] == [0.028, 0.046])
+wm = W9[W9.layer == 'classical_replacement'].groupby('model').rel_change.median()
+claim('4.7, discussion, cover letter', 'median relative weight change 34% (D-fast) and 75% (MLP-fast)', f"{wm['g_cl_fast']:.4f}, {wm['g_mlp_fast']:.4f}", 'round to 34 and 75', (round(100 * wm['g_cl_fast']), round(100 * wm['g_mlp_fast'])) == (34, 75))
+d9 = S9[(S9.set == 'cbis') & (S9.family != 'Descriptive')].detectable_80
+claim('4.7, Table 9', 'detectable differences 0.026 to 0.028', f'{d9.min():.4f} to {d9.max():.4f}', 'round', round(d9.min(), 3) == 0.026 and round(d9.max(), 3) == 0.028)
+claim('abstract, 2.x, cover letter', '1,450 training runs (1,400 + 50 stage-nine runs)', len(W9[W9.layer == 'classical_replacement']), '50 stage-nine runs', len(W9[W9.layer == 'classical_replacement']) == 50)
 T = pd.DataFrame(rows); T.to_csv('results/p2_stage8/claim_table_p2.csv', index=False)
 pd.set_option('display.width', 250); pd.set_option('display.max_colwidth', 90)
 print(T[['where', 'claim', 'value', 'holds']].to_string(index=False))

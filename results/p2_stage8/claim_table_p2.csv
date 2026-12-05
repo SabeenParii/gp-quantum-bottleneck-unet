@@ -18,3 +18,14 @@ where,claim,value,criterion,holds
 "4.6, Table 8",detectable differences with 80% power on the CBIS-DDSM folds 0.020 to 0.051,0.0200 to 0.0505,round,True
 4.6,A5 detectable differences 0.017 to 0.049,0.0166 to 0.0491,round,True
 4.6,"G: Q0 vs Tr on CDD-CESM: unadjusted CI 0.002 to 0.036, not significant after Holm","(0.0023, 0.0359) Holm 0.094",round; Holm p >= 0.05,True
+"abstract, conclusion, highlights, 4.7",stage nine: positive control with fast blocks not detected on the CBIS-DDSM folds,"0.953, 0.106",both Holm p >= 0.05,True
+"4.7, Table 9","frozen vs D-fast 0.000 (-0.021, 0.019); MLP-fast vs D-fast 0.019 (-0.0003, 0.036), Holm p 0.11","0.0002 (-0.0207, 0.0188); 0.0190 (-0.0003, 0.0359) p 0.106",round,True
+4.7,second cohort agreed (PC2 inconclusive),"inconclusive, inconclusive",both inconclusive,True
+4.7,"CDD-CESM: MLP-fast above D-fast by 0.013 (0.004, 0.024), a difference","0.0131 (0.0037, 0.0237) difference",round; difference,True
+4.7,"frozen and fast dense block equivalent on DMID, CSAW-S and CDD-CESM","equivalent, equivalent, equivalent",all equivalent,True
+4.7,no other PC2 difference,"inconclusive, equivalent",no other difference,True
+4.7,circuit at the same factor did not differ significantly from D-fast on any test set,"inconclusive, inconclusive, inconclusive, inconclusive, inconclusive",no difference,True
+4.7,"faster rate raised Dice by 0.028 (dense) and 0.046 (wider), descriptive","0.0280, 0.0462",round,True
+"4.7, discussion, cover letter",median relative weight change 34% (D-fast) and 75% (MLP-fast),"0.3391, 0.7484",round to 34 and 75,True
+"4.7, Table 9",detectable differences 0.026 to 0.028,0.0259 to 0.0282,round,True
+"abstract, 2.x, cover letter","1,450 training runs (1,400 + 50 stage-nine runs)",50,50 stage-nine runs,True
