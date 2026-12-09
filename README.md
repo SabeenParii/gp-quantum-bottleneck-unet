@@ -196,6 +196,10 @@ The experiments with trained blocks A1, A2, A3 and A4 of the manuscript are E1 (
 2. **Inference from trained models** (notebooks 14, 20, 23, 24; T4 GPU): needs the saved checkpoints. The 190 checkpoints are not included in the release because of their size; they are retained by the author and are available on request. GPU inference is not bit-reproducible, so re-scored Dice values can differ from the released ones in the third or fourth decimal (the notebooks report this difference).
 3. **Retraining** (notebooks 11–13; 5 to 28 minutes per run, about 43 GPU hours for all 190 runs on T4 or L4 GPUs, from `run_records.csv`): reproduces the experiment but not the exact weights, because GPU training is not deterministic.
 
+## Changes in v2.5.1
+
+- Post hoc control of the false discovery rate (Benjamini and Hochberg, 5%) across all 180 contrasts of the circuit with a dense, trigonometric or identity block, over the experiments and the five test sets. It uses only existing results: `analysis/fdr_circuit_contrasts.py`, run as `python analysis/fdr_circuit_contrasts.py results results/posthoc_fdr`, writes `results/posthoc_fdr/fdr_circuit_contrasts.csv` and the source of Supplementary Table S3.8. Eleven contrasts had q below 0.05. No training run was added.
+
 ## Changes in v2.5.0
 
 - Results of stage 9 (positive control with blocks that train, slot learning rate x100; 50 runs, seeds 5 to 9): per-image tables of the CBIS-DDSM folds, the second cohort, DMID and CDD-CESM, contrasts and levels (`results/p2_stage9/stats/`, from `analysis/stage9_analysis.py`) and the block weight audit (`results/p2_stage9/stage9_weight_change.csv`). The control was not detected on the CBIS-DDSM folds.
